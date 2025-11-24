@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Einfaches Mobil-Site Beispiel</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Kopfzeile: Button öffnet/schliesst das Menü -->
+  <header class="site-header">
+    <button id="menuToggle" aria-expanded="false" aria-controls="menu">☰ Menü</button>
+    <h1 class="logo">Meine Seite</h1>
+  </header>
+
+  <!-- Menü (wird dynamisch befüllt) -->
+  <nav id="menu" class="menu" hidden>
+    <!-- Menüeinträge werden per JavaScript hier eingefügt -->
+  </nav>
+
+  <!-- Hauptbereich: hier werden die Inhalte geladen -->
+  <main id="content" class="content" role="main">
+    <!-- Fallback-Inhalt wenn JS deaktiviert wäre -->
+    <p>Lade Startseite…</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

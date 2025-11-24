@@ -1,0 +1,8 @@
+[
+  { "title": "Start",       "file": "home.html" },
+  { "title": "Über",        "file": "about.html" },
+  { "title": "Kontakt",     "file": "contact.html" },
+  { "title": "Impressum",   "file": "impressum.html" },
+  { "title": "Datenschutz", "file": "privacy.html" }
+]
+

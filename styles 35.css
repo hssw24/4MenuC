@@ -1,0 +1,169 @@
+/* Einfaches, mobiles Styling mit Dark Mode und Sidebar-Layout (ab 800px).
+   Wichtig: Anzeige des Menü-Buttons bleibt in Dark Mode gleich. */
+
+/* Farben / Variablen (mobile-first) */
+:root{
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #666666;
+  --accent: #4b6cff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-size: 16px;
+}
+
+/* Dark mode: wird aktiviert, wenn <html> die Klasse "dark" hat */
+:root.dark {
+  --bg: #0f1115;
+  --fg: #e6eef8;
+  --muted: #9aa7b8;
+  --accent: #7ea6ff;
+}
+
+/* Grundlayout */
+html,body{
+  height:100%;
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+}
+
+/* Header */
+.site-header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  position:sticky;
+  top:0;
+  background:var(--bg);
+  z-index:20;
+}
+
+/* Buttons im Header: Menü- und Theme-Button */
+#menuToggle, #themeToggle{
+  padding:8px 10px;
+  border-radius:8px;
+  border:1px solid rgba(0,0,0,0.08);
+  background:transparent;
+  font-size:16px;
+  color:var(--fg); /* wichtig: bleibt sichtbar im Dark Mode */
+}
+
+/* Logo/Titel in der Mitte */
+.logo{
+  margin:0;
+  font-size:18px;
+  flex:1; /* nimmt Platz, damit Theme-Button rechts sitzt */
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* ---------------------------
+   Menü (mobil: aufklappbar, Desktop: Sidebar)
+   --------------------------- */
+/* Basis der Menübox. Standard: geschlossen (max-height 0) */
+.menu{
+  padding:10px;
+  background:var(--bg);
+  border-bottom:1px solid rgba(0,0,0,0.04);
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  pointer-events:none;
+  transition: max-height 280ms ease, opacity 220ms ease;
+}
+
+/* Wenn offen: sichtbar */
+.menu.open{
+  max-height:500px; /* groß genug für Menüpunkte */
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* Menüpunkt */
+.menu .item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  background:transparent;
+  border:none;
+  text-align:left;
+  cursor:pointer;
+  font-size:16px;
+}
+
+/* kleines Icon links */
+.menu .item .icon{
+  width:20px;
+  height:20px;
+  flex:0 0 20px;
+}
+
+/* Dateiname unter dem Titel */
+.menu .item .filename{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+/* aktiver Menüpunkt */
+.menu .item.active{
+  background: linear-gradient(90deg, rgba(75,108,255,0.08), rgba(75,108,255,0.03));
+  border:1px solid rgba(75,108,255,0.12);
+  color:var(--accent);
+}
+
+/* Hauptinhalt */
+.content{
+  padding:14px;
+}
+
+/* Desktop-Layout: Sidebar */
+@media (min-width:800px){
+  body{
+    display:grid;
+    grid-template-columns:260px 1fr;
+    grid-template-rows:auto 1fr;
+    height:100vh;
+  }
+
+  .site-header{
+    grid-column:1 / -1;
+  }
+
+  #menuToggle{
+    display:none; /* auf Desktop brauchen wir kein Toggle */
+  }
+
+  .menu{
+    grid-row:2 / 3;
+    grid-column:1 / 2;
+    max-height:none;
+    opacity:1;
+    pointer-events:auto;
+    height: calc(100vh - 56px);
+    overflow:auto;
+    border-right:1px solid rgba(0,0,0,0.04);
+    box-shadow:none;
+  }
+
+  .content{
+    grid-column:2 / 3;
+    height: calc(100vh - 56px);
+    overflow:auto;
+    padding:20px;
+  }
+}
+
+/* kleine Bildschirme: Anpassungen */
+@media (max-width:420px){
+  .site-header{ padding:10px; }
+  .content{ padding:12px; }
+  #menuToggle{ font-size:16px; padding:8px; }
+}

@@ -1,0 +1,8 @@
+[
+  { "title": "Start", "file": "home.html" },
+  { "title": "Über", "file": "about.html" },
+  { "title": "Kontakt", "file": "contact.html" },
+  { "title": "Start2", "file": "home2.html" },
+  { "title": "Über2", "file": "about2.html" },
+  { "title": "Kontakt2", "file": "contact2.html" }
+]

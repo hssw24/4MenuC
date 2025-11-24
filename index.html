@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Einfaches Mobil-Site Beispiel — korrigiert</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header: Menu-Button, dynamischer Seiten-Titel, Theme-Button -->
+  <header class="site-header">
+    <button id="menuToggle" aria-expanded="false" aria-controls="menu">☰ Menü</button>
+    <h1 class="logo" id="pageTitle">Meine Seite</h1>
+    <button id="themeToggle" aria-pressed="false" title="Dark Mode umschalten">🌙</button>
+  </header>
+
+  <!-- Menü (wird per JS befüllt). Wir starten ohne "hidden" — Sichtbarkeit per Klasse. -->
+  <nav id="menu" class="menu" aria-hidden="true">
+    <!-- Menüeinträge per JavaScript -->
+  </nav>
+
+  <!-- Hauptbereich für geladene Inhalte -->
+  <main id="content" class="content" role="main">
+    <p>Inhalt wird geladen…</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

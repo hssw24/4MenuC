@@ -1,0 +1,177 @@
+/* ---------------------------
+   Grundlayout (mobile-first)
+   --------------------------- */
+
+:root{
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #666666;
+  --accent: #4b6cff; /* Farbe für aktive Menüs */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-size: 16px;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+/* Dark mode Variablen (wird über .dark auf html gesetzt) */
+:root.dark {
+  --bg: #0f1115;
+  --fg: #e6eef8;
+  --muted: #9aa7b8;
+  --accent: #7ea6ff;
+}
+
+/* Basis-Body */
+html,body{
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Kopfzeile */
+.site-header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  position:sticky;
+  top:0;
+  background:var(--bg);
+  z-index:20;
+}
+
+/* Buttons in Header */
+#menuToggle, #themeToggle{
+  padding:8px 10px;
+  border-radius:8px;
+  border:1px solid rgba(0,0,0,0.08);
+  background:transparent;
+  font-size:16px;
+}
+
+/* Seiten-Titel */
+.logo{
+  margin:0;
+  font-size:18px;
+  flex:1; /* nimmt verbleibenden Platz, damit Toggle rechts sitzt */
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  overflow:hidden;
+}
+
+/* ---------------------------
+   Menü (mobil: overlay / Desktop: sidebar)
+   --------------------------- */
+
+/* Menü-Basis */
+.menu{
+  padding:10px;
+  background:var(--bg);
+  border-bottom:1px solid rgba(0,0,0,0.04);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+  /* Animation: wir arbeiten mit max-height & opacity (einfach & kompatibel) */
+  max-height:0;
+  overflow:hidden;
+  transition: max-height 300ms ease, opacity 200ms ease;
+  opacity:0;
+}
+
+/* wenn sichtbar: Platz schaffen */
+.menu[hidden="false"], .menu.show {
+  max-height: 400px; /* genug Platz für Menüeinträge */
+  opacity:1;
+}
+
+/* Menüpunkt */
+.menu .item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  background:transparent;
+  border: none;
+  text-align:left;
+  cursor:pointer;
+  font-size:16px;
+}
+
+/* Icon im Menü (klein) */
+.menu .item .icon{
+  width:20px;
+  height:20px;
+  flex:0 0 20px;
+}
+
+/* Dateiname unter Menüpunkt */
+.menu .item .filename{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+/* aktiver Menüpunkt */
+.menu .item.active{
+  background: linear-gradient(90deg, rgba(75,108,255,0.08), rgba(75,108,255,0.03));
+  border:1px solid rgba(75,108,255,0.12);
+  color: var(--accent);
+}
+
+/* ---------------------------
+   Hauptinhalt
+   --------------------------- */
+.content{
+  padding:14px;
+}
+
+/* ---------------------------
+   Desktop-Layout (ab 800px)
+   - Menü wird zur festen Sidebar
+   - Menü-Button ausgeblendet
+   --------------------------- */
+@media (min-width: 800px){
+  body{
+    display:grid;
+    grid-template-columns: 260px 1fr; /* Sidebar + Hauptinhalt */
+    grid-template-rows: auto 1fr;
+    height:100vh;
+  }
+
+  .site-header{
+    grid-column: 1 / -1; /* Header über beide Spalten */
+  }
+
+  #menuToggle{
+    display:none; /* kein Toggle auf Desktop */
+  }
+
+  /* Menü als Sidebar: sichtbar, keine Animation nötig */
+  .menu{
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    max-height: none;
+    opacity:1;
+    height: calc(100vh - 56px); /* Header-Höhe abziehen */
+    overflow:auto;
+    border-right:1px solid rgba(0,0,0,0.04);
+    box-shadow:none;
+  }
+
+  .content{
+    grid-column: 2 / 3;
+    height: calc(100vh - 56px);
+    overflow:auto;
+    padding:20px;
+  }
+}
+
+/* kleine Bildschirme: leichte Anpassungen */
+@media (max-width: 420px){
+  .site-header{ padding:10px; }
+  .content{ padding:12px; }
+  #menuToggle{ font-size:16px; padding:8px; }
+}

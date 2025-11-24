@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Einfaches Mobil-Site Beispiel — erweitert</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 
+    Kopfzeile:
+    - Menü-Button (mobil sichtbar)
+    - Seiten-Titel (wird dynamisch ersetzt)
+    - Dark-Mode Toggle
+  -->
+  <header class="site-header">
+    <button id="menuToggle" aria-expanded="false" aria-controls="menu">☰ Menü</button>
+    <h1 class="logo" id="pageTitle">Meine Seite</h1>
+
+    <!-- Dark-Mode Toggle -->
+    <button id="themeToggle" aria-pressed="false" title="Dark Mode umschalten">🌙</button>
+  </header>
+
+  <!-- Navigation (wird per JS befüllt). 
+       Auf Desktop wird dieses Element zur Seitenleiste. -->
+  <nav id="menu" class="menu" hidden>
+    <!-- Menüeinträge kommen per JavaScript hierhin -->
+  </nav>
+
+  <!-- Hauptinhalt (Inhalte aus separaten HTML-Dateien) -->
+  <main id="content" class="content" role="main">
+    <p>Inhalt wird geladen…</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
